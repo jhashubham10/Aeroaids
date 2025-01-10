@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="23094" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="23084"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <view contentMode="scaleToFill" id="iN0-l3-epB" customClass="TaskTrackingHeaderView" customModule="ledure" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
+            <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
+            <subviews>
+                <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="cBS-Wm-YE9">
+                    <rect key="frame" x="0.0" y="59" width="393" height="39.333333333333343"/>
+                    <subviews>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Time" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="8NZ-f8-uSe">
+                            <rect key="frame" x="20" y="9.9999999999999982" width="39" height="19.333333333333329"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                        <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Location" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="4hY-sA-t87">
+                            <rect key="frame" x="206.66666666666666" y="9.9999999999999982" width="66.999999999999972" height="19.333333333333329"/>
+                            <fontDescription key="fontDescription" type="boldSystem" pointSize="16"/>
+                            <nil key="textColor"/>
+                            <nil key="highlightedColor"/>
+                        </label>
+                    </subviews>
+                    <color key="backgroundColor" systemColor="systemOrangeColor"/>
+                    <constraints>
+                        <constraint firstItem="8NZ-f8-uSe" firstAttribute="top" secondItem="cBS-Wm-YE9" secondAttribute="top" constant="10" id="ECi-lg-7Mk"/>
+                        <constraint firstItem="8NZ-f8-uSe" firstAttribute="leading" secondItem="cBS-Wm-YE9" secondAttribute="leading" constant="20" id="TVm-D5-6hf"/>
+                        <constraint firstAttribute="bottom" secondItem="4hY-sA-t87" secondAttribute="bottom" constant="10" id="hTq-Fx-1WC"/>
+                        <constraint firstItem="4hY-sA-t87" firstAttribute="top" secondItem="8NZ-f8-uSe" secondAttribute="top" id="q3f-CE-AHG"/>
+                        <constraint firstItem="4hY-sA-t87" firstAttribute="leading" secondItem="cBS-Wm-YE9" secondAttribute="centerX" constant="10" id="s7A-cI-LYb"/>
+                    </constraints>
+                </view>
+            </subviews>
+            <viewLayoutGuide key="safeArea" id="vUN-kp-3ea"/>
+            <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+            <constraints>
+                <constraint firstItem="vUN-kp-3ea" firstAttribute="trailing" secondItem="cBS-Wm-YE9" secondAttribute="trailing" id="3GP-Di-0Qo"/>
+                <constraint firstItem="cBS-Wm-YE9" firstAttribute="top" secondItem="vUN-kp-3ea" secondAttribute="top" id="HFa-xh-bti"/>
+                <constraint firstItem="cBS-Wm-YE9" firstAttribute="leading" secondItem="vUN-kp-3ea" secondAttribute="leading" id="jfC-MG-5nq"/>
+            </constraints>
+            <point key="canvasLocation" x="179" y="65"/>
+        </view>
+    </objects>
+    <resources>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+        <systemColor name="systemOrangeColor">
+            <color red="1" green="0.58431372550000005" blue="0.0" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+        </systemColor>
+    </resources>
+</document>

@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" id="KGk-i7-Jjw" customClass="HeaderExpandTableViewCell" customModule="BridgeB2C" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="320" height="44"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="BS5-N7-3q2">
+                        <rect key="frame" x="274.33333333333331" y="14.333333333333336" width="3.6666666666666856" height="15.666666666666664"/>
+                        <fontDescription key="fontDescription" type="system" weight="semibold" pointSize="13"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="3pd-KW-iTl">
+                        <rect key="frame" x="280" y="4.6666666666666679" width="35" height="35"/>
+                        <constraints>
+                            <constraint firstAttribute="height" constant="35" id="DiB-zm-nRP"/>
+                            <constraint firstAttribute="width" constant="35" id="LTd-BV-HPB"/>
+                        </constraints>
+                        <inset key="imageEdgeInsets" minX="10" minY="10" maxX="10" maxY="10"/>
+                        <state key="normal" image="down_Black"/>
+                    </button>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="All Customers" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="d46-Bc-1ix">
+                        <rect key="frame" x="47" y="13" width="103" height="18"/>
+                        <fontDescription key="fontDescription" type="boldSystem" pointSize="15"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="graphIconSelected" translatesAutoresizingMaskIntoConstraints="NO" id="bLe-aE-cSN">
+                        <rect key="frame" x="15" y="11" width="22" height="22"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="22" id="Xm4-C2-y4W"/>
+                            <constraint firstAttribute="height" constant="22" id="peo-kb-p6C"/>
+                        </constraints>
+                    </imageView>
+                </subviews>
+                <color key="backgroundColor" red="0.92156857250000002" green="0.92156863209999995" blue="0.92156857250000002" alpha="1" colorSpace="custom" customColorSpace="displayP3"/>
+                <constraints>
+                    <constraint firstItem="bLe-aE-cSN" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="2Qs-1f-UxS"/>
+                    <constraint firstItem="3pd-KW-iTl" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="Bvr-Qp-gvc"/>
+                    <constraint firstItem="d46-Bc-1ix" firstAttribute="leading" secondItem="bLe-aE-cSN" secondAttribute="trailing" constant="10" id="Hq6-jo-Ncl"/>
+                    <constraint firstItem="bLe-aE-cSN" firstAttribute="centerY" secondItem="d46-Bc-1ix" secondAttribute="centerY" id="TrY-2T-7RP"/>
+                    <constraint firstItem="bLe-aE-cSN" firstAttribute="centerY" secondItem="H2p-sc-9uM" secondAttribute="centerY" id="a7M-eK-82H"/>
+                    <constraint firstAttribute="trailing" secondItem="3pd-KW-iTl" secondAttribute="trailing" constant="5" id="jsg-gw-aLK"/>
+                    <constraint firstItem="BS5-N7-3q2" firstAttribute="centerY" secondItem="d46-Bc-1ix" secondAttribute="centerY" id="oO9-qX-7Aq"/>
+                    <constraint firstItem="3pd-KW-iTl" firstAttribute="leading" secondItem="BS5-N7-3q2" secondAttribute="trailing" constant="2" id="vnd-d3-jXK"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="DropIconBttn" destination="3pd-KW-iTl" id="8fY-2c-ziw"/>
+                <outlet property="ImageWidthConstraints" destination="Xm4-C2-y4W" id="e7Y-6U-b6L"/>
+                <outlet property="PriceLbl" destination="BS5-N7-3q2" id="uua-O9-hHt"/>
+                <outlet property="headericon" destination="bLe-aE-cSN" id="dAh-rZ-baP"/>
+                <outlet property="titelLbl" destination="d46-Bc-1ix" id="48a-9r-bH7"/>
+            </connections>
+            <point key="canvasLocation" x="-27" y="20"/>
+        </tableViewCell>
+    </objects>
+    <resources>
+        <image name="down_Black" width="512" height="512"/>
+        <image name="graphIconSelected" width="15.666666984558105" height="18.666666030883789"/>
+    </resources>
+</document>

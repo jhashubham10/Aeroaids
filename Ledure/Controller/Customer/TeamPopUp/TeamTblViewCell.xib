@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="19455" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_1" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="19454"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell clipsSubviews="YES" contentMode="scaleToFill" preservesSuperviewLayoutMargins="YES" selectionStyle="default" indentationWidth="10" reuseIdentifier="TeamTblViewCell" rowHeight="105" id="VAe-Fg-tWq" customClass="TeamTblViewCell" customModule="BridgeSales" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="410" height="75"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" preservesSuperviewLayoutMargins="YES" insetsLayoutMarginsFromSafeArea="NO" tableViewCell="VAe-Fg-tWq" id="dNl-5f-8Gg">
+                <rect key="frame" x="0.0" y="0.0" width="410" height="75"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="MnN-I4-PW5">
+                        <rect key="frame" x="0.0" y="0.0" width="410" height="75"/>
+                        <subviews>
+                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="rVQ-bo-OpN">
+                                <rect key="frame" x="20" y="5" width="370" height="65"/>
+                                <subviews>
+                                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Ms. Rupal Dhruv" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="9DV-W1-gOb">
+                                        <rect key="frame" x="10" y="0.0" width="360" height="65"/>
+                                        <fontDescription key="fontDescription" type="system" pointSize="17"/>
+                                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                        <nil key="highlightedColor"/>
+                                    </label>
+                                    <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="gJg-gk-THc">
+                                        <rect key="frame" x="0.0" y="0.0" width="370" height="65"/>
+                                        <state key="normal" title="Button"/>
+                                        <buttonConfiguration key="configuration" style="plain" title=" "/>
+                                    </button>
+                                </subviews>
+                                <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                                <constraints>
+                                    <constraint firstItem="gJg-gk-THc" firstAttribute="leading" secondItem="rVQ-bo-OpN" secondAttribute="leading" id="CDN-bG-2uN"/>
+                                    <constraint firstItem="9DV-W1-gOb" firstAttribute="leading" secondItem="rVQ-bo-OpN" secondAttribute="leading" constant="10" id="HqZ-f7-VFi"/>
+                                    <constraint firstItem="gJg-gk-THc" firstAttribute="top" secondItem="rVQ-bo-OpN" secondAttribute="top" id="JTh-hv-GcF"/>
+                                    <constraint firstAttribute="bottom" secondItem="9DV-W1-gOb" secondAttribute="bottom" id="iMk-Jq-5dm"/>
+                                    <constraint firstAttribute="trailing" secondItem="gJg-gk-THc" secondAttribute="trailing" id="jLO-NX-uci"/>
+                                    <constraint firstAttribute="trailing" secondItem="9DV-W1-gOb" secondAttribute="trailing" id="n80-rr-LXh"/>
+                                    <constraint firstAttribute="bottom" secondItem="gJg-gk-THc" secondAttribute="bottom" id="peL-Yw-cw8"/>
+                                    <constraint firstItem="9DV-W1-gOb" firstAttribute="top" secondItem="rVQ-bo-OpN" secondAttribute="top" id="tAw-4w-c91"/>
+                                </constraints>
+                                <userDefinedRuntimeAttributes>
+                                    <userDefinedRuntimeAttribute type="color" keyPath="borderColor">
+                                        <color key="value" red="0.31764705879999999" green="0.55294117649999996" blue="0.89019607840000003" alpha="1" colorSpace="custom" customColorSpace="sRGB"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="borderWidth">
+                                        <real key="value" value="1"/>
+                                    </userDefinedRuntimeAttribute>
+                                    <userDefinedRuntimeAttribute type="number" keyPath="cornerRadius">
+                                        <real key="value" value="10"/>
+                                    </userDefinedRuntimeAttribute>
+                                </userDefinedRuntimeAttributes>
+                            </view>
+                        </subviews>
+                        <viewLayoutGuide key="safeArea" id="OeB-Cc-7d7"/>
+                        <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <constraints>
+                            <constraint firstAttribute="bottom" secondItem="rVQ-bo-OpN" secondAttribute="bottom" constant="5" id="Ae6-7p-TvA"/>
+                            <constraint firstItem="OeB-Cc-7d7" firstAttribute="trailing" secondItem="rVQ-bo-OpN" secondAttribute="trailing" constant="20" id="DpH-ua-T4N"/>
+                            <constraint firstItem="rVQ-bo-OpN" firstAttribute="leading" secondItem="OeB-Cc-7d7" secondAttribute="leading" constant="20" id="WZz-hV-f9f"/>
+                            <constraint firstItem="rVQ-bo-OpN" firstAttribute="top" secondItem="MnN-I4-PW5" secondAttribute="top" constant="5" id="vwM-RF-Abd"/>
+                        </constraints>
+                    </view>
+                </subviews>
+                <color key="backgroundColor" white="0.66666666669999997" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                <constraints>
+                    <constraint firstItem="MnN-I4-PW5" firstAttribute="top" secondItem="dNl-5f-8Gg" secondAttribute="top" id="3S1-5N-WSc"/>
+                    <constraint firstItem="MnN-I4-PW5" firstAttribute="leading" secondItem="dNl-5f-8Gg" secondAttribute="leading" id="NLG-Qg-PE9"/>
+                    <constraint firstAttribute="bottom" secondItem="MnN-I4-PW5" secondAttribute="bottom" id="m9Z-Hz-0Mr"/>
+                    <constraint firstAttribute="trailing" secondItem="MnN-I4-PW5" secondAttribute="trailing" id="nIZ-Xs-jnU"/>
+                </constraints>
+            </tableViewCellContentView>
+            <color key="backgroundColor" white="0.0" alpha="0.0" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+            <connections>
+                <outlet property="btnonClick" destination="gJg-gk-THc" id="hhL-kz-rf9"/>
+                <outlet property="lblName" destination="9DV-W1-gOb" id="pjX-l6-Bg0"/>
+            </connections>
+            <point key="canvasLocation" x="211.59420289855075" y="-83.370535714285708"/>
+        </tableViewCell>
+    </objects>
+</document>

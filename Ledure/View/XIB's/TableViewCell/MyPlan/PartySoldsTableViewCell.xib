@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21225" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21207"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <tableViewCell contentMode="scaleToFill" selectionStyle="default" indentationWidth="10" rowHeight="98" id="KGk-i7-Jjw" customClass="PartySoldsTableViewCell" customModule="BridgeB2C" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="375" height="98"/>
+            <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+            <tableViewCellContentView key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" tableViewCell="KGk-i7-Jjw" id="H2p-sc-9uM">
+                <rect key="frame" x="0.0" y="0.0" width="375" height="98"/>
+                <autoresizingMask key="autoresizingMask"/>
+                <subviews>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="25 MAR 19" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ueM-Mm-GbQ">
+                        <rect key="frame" x="15" y="67.333333333333329" width="70" height="17"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="14"/>
+                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Reliance Infrastructure" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="rgz-Jg-b6H">
+                        <rect key="frame" x="15" y="39.333333333333336" width="155.33333333333334" height="18"/>
+                        <fontDescription key="fontDescription" type="system" pointSize="15"/>
+                        <color key="textColor" white="0.0" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text=" " textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="i0l-Px-uun">
+                        <rect key="frame" x="265" y="47" width="100" height="14.333333333333336"/>
+                        <constraints>
+                            <constraint firstAttribute="width" constant="100" id="DVJ-Nx-L4u"/>
+                        </constraints>
+                        <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                        <nil key="textColor"/>
+                        <nil key="highlightedColor"/>
+                    </label>
+                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillProportionally" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="tWB-Pj-PbF">
+                        <rect key="frame" x="15" y="9.9999999999999982" width="345" height="19.333333333333329"/>
+                        <subviews>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Item Name" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="UXY-Pe-XY5">
+                                <rect key="frame" x="0.0" y="0.0" width="296" height="19.333333333333332"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="16"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Date Lbl" textAlignment="right" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="0xc-U8-br6">
+                                <rect key="frame" x="306" y="0.0" width="39" height="19.333333333333332"/>
+                                <fontDescription key="fontDescription" type="system" pointSize="12"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                    </stackView>
+                </subviews>
+                <constraints>
+                    <constraint firstItem="rgz-Jg-b6H" firstAttribute="top" secondItem="tWB-Pj-PbF" secondAttribute="bottom" constant="10" id="2nE-mH-qmT"/>
+                    <constraint firstAttribute="bottom" secondItem="ueM-Mm-GbQ" secondAttribute="bottom" constant="13.67" id="B6h-ad-vNQ"/>
+                    <constraint firstAttribute="trailing" secondItem="tWB-Pj-PbF" secondAttribute="trailing" constant="15" id="Fiz-34-8X3"/>
+                    <constraint firstAttribute="bottom" secondItem="i0l-Px-uun" secondAttribute="bottom" constant="36.670000000000002" id="HzA-Em-eAe"/>
+                    <constraint firstItem="rgz-Jg-b6H" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="VDb-bJ-gKI"/>
+                    <constraint firstItem="tWB-Pj-PbF" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="WQH-y2-vWb"/>
+                    <constraint firstItem="ueM-Mm-GbQ" firstAttribute="top" secondItem="rgz-Jg-b6H" secondAttribute="bottom" constant="10" id="d6x-6F-RWY"/>
+                    <constraint firstAttribute="trailing" secondItem="i0l-Px-uun" secondAttribute="trailing" constant="10" id="gGI-bu-QSX"/>
+                    <constraint firstItem="tWB-Pj-PbF" firstAttribute="top" secondItem="H2p-sc-9uM" secondAttribute="top" constant="10" id="i4p-1W-omT"/>
+                    <constraint firstItem="ueM-Mm-GbQ" firstAttribute="leading" secondItem="H2p-sc-9uM" secondAttribute="leading" constant="15" id="oZF-Lo-GxT"/>
+                </constraints>
+            </tableViewCellContentView>
+            <viewLayoutGuide key="safeArea" id="njF-e1-oar"/>
+            <connections>
+                <outlet property="AmountTextLbl" destination="i0l-Px-uun" id="9qR-ga-7RP"/>
+                <outlet property="DateLbl" destination="0xc-U8-br6" id="vqA-9P-Mdd"/>
+                <outlet property="ItemNameLbl" destination="UXY-Pe-XY5" id="gYB-nh-MaT"/>
+                <outlet property="UnitPriceLbl" destination="ueM-Mm-GbQ" id="OKN-H9-Dly"/>
+                <outlet property="partyStackView" destination="tWB-Pj-PbF" id="MSx-bn-Xwd"/>
+                <outlet property="totalQuantityLbl" destination="rgz-Jg-b6H" id="vJV-ZY-pBB"/>
+            </connections>
+            <point key="canvasLocation" x="125.95419847328243" y="-5.6338028169014089"/>
+        </tableViewCell>
+    </objects>
+</document>

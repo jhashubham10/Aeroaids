@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<document type="com.apple.InterfaceBuilder3.CocoaTouch.XIB" version="3.0" toolsVersion="21507" targetRuntime="iOS.CocoaTouch" propertyAccessControl="none" useAutolayout="YES" useTraitCollections="YES" useSafeAreas="YES" colorMatched="YES">
+    <device id="retina6_12" orientation="portrait" appearance="light"/>
+    <dependencies>
+        <deployment identifier="iOS"/>
+        <plugIn identifier="com.apple.InterfaceBuilder.IBCocoaTouchPlugin" version="21505"/>
+        <capability name="Safe area layout guides" minToolsVersion="9.0"/>
+        <capability name="System colors in document resources" minToolsVersion="11.0"/>
+        <capability name="documents saved in the Xcode 8 format" minToolsVersion="8.0"/>
+    </dependencies>
+    <objects>
+        <placeholder placeholderIdentifier="IBFilesOwner" id="-1" userLabel="File's Owner"/>
+        <placeholder placeholderIdentifier="IBFirstResponder" id="-2" customClass="UIResponder"/>
+        <collectionViewCell opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center" id="gTV-IL-0wX" customClass="MoreCollectionViewCell" customModule="DMSApps" customModuleProvider="target">
+            <rect key="frame" x="0.0" y="0.0" width="239" height="104"/>
+            <autoresizingMask key="autoresizingMask"/>
+            <view key="contentView" opaque="NO" clipsSubviews="YES" multipleTouchEnabled="YES" contentMode="center">
+                <rect key="frame" x="0.0" y="0.0" width="239" height="104"/>
+                <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                <subviews>
+                    <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="lOR-iz-EfW">
+                        <rect key="frame" x="0.0" y="0.0" width="239" height="104"/>
+                        <subviews>
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleToFill" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="NoImgIcon" translatesAutoresizingMaskIntoConstraints="NO" id="VtQ-m3-O2g">
+                                <rect key="frame" x="10" y="10" width="219" height="65"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="65" id="cJH-6t-TX2"/>
+                                    <constraint firstAttribute="width" constant="219" id="ieh-GX-Z8B"/>
+                                </constraints>
+                            </imageView>
+                            <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Label" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ICc-yO-XVZ">
+                                <rect key="frame" x="3" y="80" width="233" height="20.333333333333329"/>
+                                <constraints>
+                                    <constraint firstAttribute="height" constant="20.329999999999998" id="g18-J9-cDI"/>
+                                </constraints>
+                                <fontDescription key="fontDescription" type="system" weight="medium" pointSize="14"/>
+                                <nil key="textColor"/>
+                                <nil key="highlightedColor"/>
+                            </label>
+                        </subviews>
+                        <color key="backgroundColor" systemColor="systemBackgroundColor"/>
+                        <constraints>
+                            <constraint firstAttribute="trailing" secondItem="ICc-yO-XVZ" secondAttribute="trailing" constant="3" id="037-EU-gRF"/>
+                            <constraint firstAttribute="trailing" secondItem="VtQ-m3-O2g" secondAttribute="trailing" constant="10" id="4ef-lK-eo9"/>
+                            <constraint firstItem="ICc-yO-XVZ" firstAttribute="leading" secondItem="lOR-iz-EfW" secondAttribute="leading" constant="3" id="8G4-Zg-XqX"/>
+                            <constraint firstItem="VtQ-m3-O2g" firstAttribute="top" secondItem="lOR-iz-EfW" secondAttribute="top" constant="10" id="JUm-jt-uz8"/>
+                            <constraint firstItem="VtQ-m3-O2g" firstAttribute="leading" secondItem="lOR-iz-EfW" secondAttribute="leading" constant="10" id="JjZ-YS-xoy"/>
+                            <constraint firstAttribute="bottom" secondItem="ICc-yO-XVZ" secondAttribute="bottom" constant="3.6699999999999999" id="jvx-Jo-mgw"/>
+                            <constraint firstItem="ICc-yO-XVZ" firstAttribute="top" secondItem="VtQ-m3-O2g" secondAttribute="bottom" constant="5" id="sAT-Ds-SS6"/>
+                        </constraints>
+                    </view>
+                </subviews>
+            </view>
+            <viewLayoutGuide key="safeArea" id="ZTg-uK-7eu"/>
+            <constraints>
+                <constraint firstAttribute="bottom" secondItem="lOR-iz-EfW" secondAttribute="bottom" id="XiO-Dl-2Kd"/>
+                <constraint firstItem="lOR-iz-EfW" firstAttribute="top" secondItem="gTV-IL-0wX" secondAttribute="top" id="bjM-0M-OgW"/>
+                <constraint firstItem="lOR-iz-EfW" firstAttribute="leading" secondItem="gTV-IL-0wX" secondAttribute="leading" id="c4m-Wv-2q4"/>
+                <constraint firstAttribute="trailing" secondItem="lOR-iz-EfW" secondAttribute="trailing" id="mxS-oC-ves"/>
+            </constraints>
+            <size key="customSize" width="239" height="104"/>
+            <connections>
+                <outlet property="moreImage" destination="VtQ-m3-O2g" id="452-FS-Aw5"/>
+                <outlet property="moreImageWidth" destination="ieh-GX-Z8B" id="mfi-Ht-zZY"/>
+                <outlet property="moreLabel" destination="ICc-yO-XVZ" id="oX8-3r-h9i"/>
+                <outlet property="viewMore" destination="lOR-iz-EfW" id="xco-l4-9lR"/>
+            </connections>
+            <point key="canvasLocation" x="223.66412213740458" y="-23.943661971830988"/>
+        </collectionViewCell>
+    </objects>
+    <resources>
+        <image name="NoImgIcon" width="32" height="32"/>
+        <systemColor name="systemBackgroundColor">
+            <color white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
+        </systemColor>
+    </resources>
+</document>
