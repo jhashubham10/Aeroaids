@@ -25,7 +25,8 @@ class OrdersTabViewController: UIViewController, UIImagePickerControllerDelegate
     var dashboardData = [DashboardModel]()
     var ContractAttach = [AttachData]()
     var UserImageID = ""
-    
+    var completed_visit = 0
+    var total_visit = 0
     
     
     var imageListData = [ImageUploadModel]()
@@ -33,8 +34,6 @@ class OrdersTabViewController: UIViewController, UIImagePickerControllerDelegate
     private var circularProgressBar: CircularProgressBar!
     private var circularProgressBarSeond: CircularProgressBarSecond!
     var mapView: GMSMapView!
-    
-    
     
     @IBOutlet weak var galaxyUserNameLbl: UILabel!
     @IBOutlet weak var view1: UIView!
@@ -55,6 +54,7 @@ class OrdersTabViewController: UIViewController, UIImagePickerControllerDelegate
         
         
         setUI()
+        dashboardApi()
         setupcircular()
         setUpCircularProgressBarView()
         tableView.register(UINib(nibName: "MyBeatPlanTableViewCell", bundle: nil), forCellReuseIdentifier: "MyBeatPlanTableViewCell")
@@ -67,7 +67,6 @@ class OrdersTabViewController: UIViewController, UIImagePickerControllerDelegate
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
-        dashboardApi()
         getProfileApi()
         singleton().firstName = UserDefaults.standard.value(forKey: "_firstName_") as! String
         singleton().lastName = UserDefaults.standard.value(forKey: "_lastName_") as! String
@@ -90,9 +89,21 @@ class OrdersTabViewController: UIViewController, UIImagePickerControllerDelegate
         circularProgressBar.translatesAutoresizingMaskIntoConstraints = true
         // Set progress after a delay (for demo)
         DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
-            self.circularProgressBar.setProgress(to: 0.75, withAnimation: true)
+//            self.circularProgressBar.setProgress(to: 0.75, withAnimation: true)
         }
+        
+        // Pass data to the circular progress bar
+//        let dateData = "\(self.completed_visit)/\(self.total_visit)" // Example dynamic date data
+        let dateData = "0/6"
+        let progressValue: CGFloat = 0.0 // Example progress value
+                
+        updateCircularProgress(date: dateData, progress: progressValue)
     }
+    
+    func updateCircularProgress(date: String, progress: CGFloat) {
+            // Update CircularProgressBar with dynamic values
+            circularProgressBar.updateProgressBar(data: date, progress: progress)
+        }
     
     func setupcircular() {
         
@@ -567,6 +578,8 @@ extension OrdersTabViewController {
                 let data = DashboardModel.dashboardPlanData(responseArray: resultsTempDict)
                 self.dashboardData = data
                 print("dashboard Data = \(self.dashboardData[0].attendance_count), \(self.dashboardData[0].completed_visit), \(self.dashboardData[0].total_visit)")
+                self.completed_visit = self.dashboardData[0].completed_visit
+                self.total_visit = self.dashboardData[0].total_visit
              }
              else
              {
@@ -694,29 +707,21 @@ class CircularProgressBar: UIView {
     }
 
     private func setupLabels() {
-            // Percentage Label
-            percentageLabel.translatesAutoresizingMaskIntoConstraints = false
-            percentageLabel.textAlignment = .center
-            percentageLabel.font = UIFont.boldSystemFont(ofSize: 24)
-            percentageLabel.textColor = .black
-            percentageLabel.text = "0%"
-            addSubview(percentageLabel)
             
             // Date Label
             dateLabel.translatesAutoresizingMaskIntoConstraints = false
             dateLabel.textAlignment = .center
             dateLabel.font = UIFont.systemFont(ofSize: 14)
             dateLabel.textColor = .gray
-            dateLabel.text = "28/31"
+        dateLabel.text = "28/31"
             addSubview(dateLabel)
             
             // Layout
             NSLayoutConstraint.activate([
-                percentageLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
-                percentageLabel.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -5),
                 
                 dateLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
-                dateLabel.topAnchor.constraint(equalTo: percentageLabel.bottomAnchor, constant: 5)
+                dateLabel.centerYAnchor.constraint(equalTo: centerYAnchor)
+//                dateLabel.topAnchor.constraint(equalTo: percentageLabel.bottomAnchor, constant: 5)
             ])
         }
     
@@ -748,6 +753,19 @@ class CircularProgressBar: UIView {
         layer.addSublayer(progressLayer)
     }
     
+    // Method to update the date and progress from external view controllers
+        func updateProgressBar(data: String, progress: CGFloat) {
+            dateLabel.text = data
+            let clampedValue = max(0, min(progress, 1))
+            
+            let animation = CABasicAnimation(keyPath: "strokeEnd")
+            animation.toValue = clampedValue
+            animation.duration = 1
+            animation.fillMode = .forwards
+            animation.isRemovedOnCompletion = false
+            progressLayer.add(animation, forKey: "progressAnim")
+        }
+    
     func setProgress(to value: CGFloat, withAnimation: Bool = true) {
         let clampedValue = max(0, min(value, 1))
         let percentage = Int(clampedValue * 100)
@@ -772,12 +790,16 @@ class CircularProgressBarSecond: UIView {
     private var percentageSecondLabel = UILabel()
     private let dateSecondLabel = UILabel()
     
+    private var monthLabel = UILabel()
+    private let dateLabel = UILabel()
+    
     
     override init(frame: CGRect) {
         super.init(frame: frame)
        
         createCircularPath()
         setupLabels()
+        updateDateProgress()
   //      CircularProgressBarSecond.translatesAutoresizingMaskIntoConstraints = false
     }
     
@@ -785,6 +807,7 @@ class CircularProgressBarSecond: UIView {
         super.init(coder: coder)
         createCircularPath()
         setupLabels()
+        updateDateProgress()
      //   CircularProgressBarSecond.translatesAutoresizingMaskIntoConstraints = false
     }
     
@@ -817,49 +840,106 @@ class CircularProgressBarSecond: UIView {
         
         
     }
+//    private func setupLabels() {
+//        
+//            // Percentage Label
+//        percentageSecondLabel.translatesAutoresizingMaskIntoConstraints = false
+//        percentageSecondLabel.textAlignment = .center
+//        percentageSecondLabel.font = UIFont.boldSystemFont(ofSize: 24)
+//        percentageSecondLabel.textColor = .black
+//        percentageSecondLabel.text = "0%"
+//            addSubview(percentageSecondLabel)
+//        
+//            // Date Label
+//        dateSecondLabel.translatesAutoresizingMaskIntoConstraints = false
+//        dateSecondLabel.textAlignment = .center
+//        dateSecondLabel.font = UIFont.systemFont(ofSize: 14)
+//        dateSecondLabel.textColor = .gray
+//        dateSecondLabel.text = "28/31"
+//            addSubview(dateSecondLabel)
+//            
+//            // Layout
+//            NSLayoutConstraint.activate([
+//                percentageSecondLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+//                percentageSecondLabel.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -5),
+//                
+//                dateSecondLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+//                dateSecondLabel.topAnchor.constraint(equalTo: percentageSecondLabel.bottomAnchor, constant: 5)
+//            ])
+//        }
+    
     private func setupLabels() {
-        
-            // Percentage Label
-        percentageSecondLabel.translatesAutoresizingMaskIntoConstraints = false
-        percentageSecondLabel.textAlignment = .center
-        percentageSecondLabel.font = UIFont.boldSystemFont(ofSize: 24)
-        percentageSecondLabel.textColor = .black
-        percentageSecondLabel.text = "0%"
-            addSubview(percentageSecondLabel)
-        
-            // Date Label
-        dateSecondLabel.translatesAutoresizingMaskIntoConstraints = false
-        dateSecondLabel.textAlignment = .center
-        dateSecondLabel.font = UIFont.systemFont(ofSize: 14)
-        dateSecondLabel.textColor = .gray
-        dateSecondLabel.text = "28/31"
-            addSubview(dateSecondLabel)
+            monthLabel.translatesAutoresizingMaskIntoConstraints = false
+            monthLabel.textAlignment = .center
+            monthLabel.font = UIFont.boldSystemFont(ofSize: 18)
+            monthLabel.textColor = .black
+            addSubview(monthLabel)
             
-            // Layout
+            dateLabel.translatesAutoresizingMaskIntoConstraints = false
+            dateLabel.textAlignment = .center
+            dateLabel.font = UIFont.systemFont(ofSize: 14)
+            dateLabel.textColor = .gray
+            addSubview(dateLabel)
+            
             NSLayoutConstraint.activate([
-                percentageSecondLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
-                percentageSecondLabel.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -5),
+                monthLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+                monthLabel.centerYAnchor.constraint(equalTo: centerYAnchor, constant: -5),
                 
-                dateSecondLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
-                dateSecondLabel.topAnchor.constraint(equalTo: percentageSecondLabel.bottomAnchor, constant: 5)
+                dateLabel.centerXAnchor.constraint(equalTo: centerXAnchor),
+                dateLabel.topAnchor.constraint(equalTo: monthLabel.bottomAnchor, constant: 5)
             ])
         }
     
-    func setProgress(to value: CGFloat, withAnimation: Bool = true) {
-        let clampedValue = max(0, min(value, 1))
-        let percentage = Int(clampedValue * 100)
-        percentageSecondLabel.text = "\(percentage)%"// Ensure value is between 0 and 1
-        
-        if withAnimation {
-            let animation = CABasicAnimation(keyPath: "strokeEnd")
-            animation.toValue = clampedValue
-            animation.duration = 1
-            animation.fillMode = .forwards
-            animation.isRemovedOnCompletion = false
+    private func updateDateProgress() {
+            let currentDate = Date()
+            let calendar = Calendar.current
             
-            progressLayer.add(animation, forKey: "progressAnim")
-        } else {
-            progressLayer.strokeEnd = clampedValue
+            let day = calendar.component(.day, from: currentDate)
+            let monthName = DateFormatter().monthSymbols[calendar.component(.month, from: currentDate) - 1]
+            
+            let range = calendar.range(of: .day, in: .month, for: currentDate)
+            let totalDays = range?.count ?? 30
+            
+            let progress = CGFloat(day) / CGFloat(totalDays)
+            
+            // Update labels
+            monthLabel.text = monthName
+            dateLabel.text = "\(day)/\(totalDays)"
+            
+            // Update progress bar
+            setProgress(to: progress, withAnimation: true)
         }
-    }
+    
+    func setProgress(to value: CGFloat, withAnimation: Bool = true) {
+            let clampedValue = max(0, min(value, 1))
+            
+            if withAnimation {
+                let animation = CABasicAnimation(keyPath: "strokeEnd")
+                animation.toValue = clampedValue
+                animation.duration = 1
+                animation.fillMode = .forwards
+                animation.isRemovedOnCompletion = false
+                progressLayer.add(animation, forKey: "progressAnim")
+            } else {
+                progressLayer.strokeEnd = clampedValue
+            }
+        }
+    
+//    func setProgress(to value: CGFloat, withAnimation: Bool = true) {
+//        let clampedValue = max(0, min(value, 1))
+//        let percentage = Int(clampedValue * 100)
+//        percentageSecondLabel.text = "\(percentage)%"// Ensure value is between 0 and 1
+//        
+//        if withAnimation {
+//            let animation = CABasicAnimation(keyPath: "strokeEnd")
+//            animation.toValue = clampedValue
+//            animation.duration = 1
+//            animation.fillMode = .forwards
+//            animation.isRemovedOnCompletion = false
+//            
+//            progressLayer.add(animation, forKey: "progressAnim")
+//        } else {
+//            progressLayer.strokeEnd = clampedValue
+//        }
+//    }
 }

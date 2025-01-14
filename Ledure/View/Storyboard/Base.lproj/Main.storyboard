@@ -27,10 +27,10 @@
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="logoImage" translatesAutoresizingMaskIntoConstraints="NO" id="1XG-YP-VSI">
-                                <rect key="frame" x="97" y="159" width="199" height="33"/>
+                                <rect key="frame" x="108.66666666666669" y="159" width="176" height="176"/>
                             </imageView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="7um-ai-MbP">
-                                <rect key="frame" x="16" y="244" width="361" height="334"/>
+                                <rect key="frame" x="16" y="387" width="361" height="334"/>
                                 <subviews>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Set MPIN" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="nAT-IH-NP5">
                                         <rect key="frame" x="20" y="33" width="321" height="34"/>
@@ -79,7 +79,7 @@
                                         <textInputTraits key="textInputTraits" textContentType="one-time-code"/>
                                     </textField>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Confirm MPIN" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="QwS-92-t5r">
-                                        <rect key="frame" x="43.000000000000007" y="157.66666666666669" width="106.66666666666669" height="21"/>
+                                        <rect key="frame" x="43.000000000000007" y="157.66666666666663" width="106.66666666666669" height="21"/>
                                         <color key="backgroundColor" white="1" alpha="1" colorSpace="custom" customColorSpace="genericGamma22GrayColorSpace"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="17"/>
                                         <nil key="textColor"/>
@@ -148,7 +148,7 @@
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
-                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="VTm-KU-8th">
+                            <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="APP LOGO" translatesAutoresizingMaskIntoConstraints="NO" id="VTm-KU-8th">
                                 <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                             </imageView>
                         </subviews>
@@ -561,26 +561,26 @@
                                             <constraint firstItem="NeC-CC-IYg" firstAttribute="top" secondItem="ZaG-3U-v1v" secondAttribute="bottom" constant="4" id="wTB-5W-KpN"/>
                                         </constraints>
                                     </view>
-                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="fillEqually" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="jiz-Pt-vXC">
+                                    <stackView opaque="NO" contentMode="scaleToFill" distribution="equalCentering" spacing="10" translatesAutoresizingMaskIntoConstraints="NO" id="jiz-Pt-vXC">
                                         <rect key="frame" x="11" y="75" width="371" height="100"/>
                                         <subviews>
                                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="WQ5-a7-8Qf">
-                                                <rect key="frame" x="0.0" y="0.0" width="117" height="100"/>
+                                                <rect key="frame" x="0.0" y="0.0" width="371" height="100"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_myplan" translatesAutoresizingMaskIntoConstraints="NO" id="Cg0-Ng-Gdy">
-                                                        <rect key="frame" x="43.666666666666664" y="14" width="29.999999999999993" height="53"/>
+                                                        <rect key="frame" x="170.66666666666666" y="14" width="30" height="53"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="53" id="KSP-G0-Gg9"/>
                                                         </constraints>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="My Plan" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="baC-eZ-vrC">
-                                                        <rect key="frame" x="30.666666666666668" y="69" width="55.666666666666657" height="24"/>
+                                                        <rect key="frame" x="157.66666666666666" y="69" width="55.666666666666657" height="24"/>
                                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="Umf-YU-V5u">
-                                                        <rect key="frame" x="0.0" y="0.0" width="117" height="100"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="371" height="100"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <connections>
                                                             <action selector="myplans:" destination="DiS-Ha-5ru" eventType="touchUpInside" id="jqh-in-mce"/>
@@ -601,17 +601,17 @@
                                                     <constraint firstAttribute="height" constant="100" id="hst-2O-4i8"/>
                                                 </constraints>
                                             </view>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kcm-aF-Bu5">
-                                                <rect key="frame" x="127" y="0.0" width="117" height="100"/>
+                                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="kcm-aF-Bu5">
+                                                <rect key="frame" x="0.0" y="0.0" width="16" height="100"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_secondaryPartner" translatesAutoresizingMaskIntoConstraints="NO" id="JZJ-8s-qqc">
-                                                        <rect key="frame" x="43.666666666666657" y="14" width="30" height="40"/>
+                                                        <rect key="frame" x="-7" y="14" width="30" height="40"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="40" id="HIY-Yc-TRH"/>
                                                         </constraints>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" textAlignment="center" lineBreakMode="tailTruncation" numberOfLines="2" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="Dja-f5-zg8">
-                                                        <rect key="frame" x="8" y="57" width="101" height="36"/>
+                                                        <rect key="frame" x="8" y="57" width="0.0" height="36"/>
                                                         <string key="text">Secondary
 Partner</string>
                                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
@@ -619,7 +619,7 @@ Partner</string>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="0am-Kp-8ke">
-                                                        <rect key="frame" x="0.0" y="0.0" width="117" height="100"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="16" height="100"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <connections>
                                                             <action selector="secondaryPartner:" destination="DiS-Ha-5ru" eventType="touchUpInside" id="Qnl-vm-svK"/>
@@ -641,23 +641,23 @@ Partner</string>
                                                     <constraint firstItem="JZJ-8s-qqc" firstAttribute="centerX" secondItem="kcm-aF-Bu5" secondAttribute="centerX" id="sxm-n3-NFU"/>
                                                 </constraints>
                                             </view>
-                                            <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="flZ-c6-vfc">
-                                                <rect key="frame" x="254" y="0.0" width="117" height="100"/>
+                                            <view hidden="YES" contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="flZ-c6-vfc">
+                                                <rect key="frame" x="0.0" y="0.0" width="54" height="100"/>
                                                 <subviews>
                                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="ic_leadsDashboard" translatesAutoresizingMaskIntoConstraints="NO" id="jzS-eR-JoQ">
-                                                        <rect key="frame" x="47" y="14" width="23" height="53"/>
+                                                        <rect key="frame" x="15.666666666666668" y="14" width="23.000000000000004" height="53"/>
                                                         <constraints>
                                                             <constraint firstAttribute="height" constant="53" id="szv-3u-OgA"/>
                                                         </constraints>
                                                     </imageView>
                                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" text="Leads" textAlignment="center" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="HhC-wb-g4I">
-                                                        <rect key="frame" x="27" y="69" width="63" height="24"/>
+                                                        <rect key="frame" x="27" y="69" width="0.0" height="24"/>
                                                         <fontDescription key="fontDescription" type="system" weight="medium" pointSize="15"/>
                                                         <nil key="textColor"/>
                                                         <nil key="highlightedColor"/>
                                                     </label>
                                                     <button opaque="NO" contentMode="scaleToFill" contentHorizontalAlignment="center" contentVerticalAlignment="center" buttonType="system" lineBreakMode="middleTruncation" translatesAutoresizingMaskIntoConstraints="NO" id="tcY-b5-Hzz">
-                                                        <rect key="frame" x="0.0" y="0.0" width="117" height="100"/>
+                                                        <rect key="frame" x="0.0" y="0.0" width="54" height="100"/>
                                                         <inset key="imageEdgeInsets" minX="0.0" minY="0.0" maxX="2.2250738585072014e-308" maxY="0.0"/>
                                                         <connections>
                                                             <action selector="leads:" destination="DiS-Ha-5ru" eventType="touchUpInside" id="kY5-fi-TcZ"/>
@@ -2473,9 +2473,9 @@ Partner</string>
                                 <rect key="frame" x="0.0" y="103" width="393" height="749"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="APP LOGO" translatesAutoresizingMaskIntoConstraints="NO" id="uiG-MP-KeP">
-                                <rect key="frame" x="97" y="163" width="199" height="33"/>
+                                <rect key="frame" x="97" y="136" width="199" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="33" id="8TL-Lp-Ilh"/>
+                                    <constraint firstAttribute="height" constant="100" id="8TL-Lp-Ilh"/>
                                     <constraint firstAttribute="width" constant="199" id="itI-Na-HCi"/>
                                 </constraints>
                             </imageView>
@@ -2601,7 +2601,7 @@ Partner</string>
                         <viewLayoutGuide key="safeArea" id="3h9-es-qyV"/>
                         <color key="backgroundColor" systemColor="systemBackgroundColor"/>
                         <constraints>
-                            <constraint firstItem="DpF-Id-oX0" firstAttribute="top" secondItem="uiG-MP-KeP" secondAttribute="bottom" constant="80" id="3ZA-eY-dpy"/>
+                            <constraint firstItem="DpF-Id-oX0" firstAttribute="top" secondItem="uiG-MP-KeP" secondAttribute="bottom" constant="40" id="3ZA-eY-dpy"/>
                             <constraint firstItem="hvI-PD-xao" firstAttribute="leading" secondItem="3h9-es-qyV" secondAttribute="leading" constant="20" id="8PA-HE-fFo"/>
                             <constraint firstItem="DpF-Id-oX0" firstAttribute="leading" secondItem="3h9-es-qyV" secondAttribute="leading" constant="20" id="Glu-65-aTd"/>
                             <constraint firstItem="DpF-Id-oX0" firstAttribute="centerY" secondItem="XdE-zU-7MI" secondAttribute="centerY" id="No4-ma-ht6"/>
@@ -2651,9 +2651,9 @@ Partner</string>
                                 <rect key="frame" x="0.0" y="59" width="393" height="793"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="APP LOGO" translatesAutoresizingMaskIntoConstraints="NO" id="4S6-K2-Hyf">
-                                <rect key="frame" x="97" y="198" width="199" height="33"/>
+                                <rect key="frame" x="97" y="131" width="199" height="100"/>
                                 <constraints>
-                                    <constraint firstAttribute="height" constant="33" id="V5I-Vx-W2P"/>
+                                    <constraint firstAttribute="height" constant="100" id="V5I-Vx-W2P"/>
                                     <constraint firstAttribute="width" constant="199" id="uGe-f9-aUO"/>
                                 </constraints>
                             </imageView>
@@ -3123,10 +3123,10 @@ Partner</string>
                                 <rect key="frame" x="0.0" y="59" width="393" height="793"/>
                             </imageView>
                             <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" image="APP LOGO" translatesAutoresizingMaskIntoConstraints="NO" id="9iX-IG-2HM">
-                                <rect key="frame" x="97" y="188" width="199" height="33"/>
+                                <rect key="frame" x="97" y="131" width="199" height="100"/>
                                 <constraints>
                                     <constraint firstAttribute="width" constant="199" id="NZV-yk-Mqz"/>
-                                    <constraint firstAttribute="height" constant="33" id="vLG-uV-KWx"/>
+                                    <constraint firstAttribute="height" constant="100" id="vLG-uV-KWx"/>
                                 </constraints>
                             </imageView>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="BNe-UU-Tcv">
@@ -3277,7 +3277,7 @@ Partner</string>
                             <constraint firstItem="9iX-IG-2HM" firstAttribute="centerX" secondItem="yEa-VT-y3W" secondAttribute="centerX" id="m1x-18-e8M"/>
                             <constraint firstItem="kyv-wh-WiM" firstAttribute="trailing" secondItem="fkM-9c-uSf" secondAttribute="trailing" constant="20" id="qqS-xV-1by"/>
                             <constraint firstItem="BNe-UU-Tcv" firstAttribute="centerY" secondItem="yEa-VT-y3W" secondAttribute="centerY" constant="10" id="tV9-zi-YYU"/>
-                            <constraint firstItem="BNe-UU-Tcv" firstAttribute="top" secondItem="9iX-IG-2HM" secondAttribute="bottom" constant="50" id="xyv-jo-Ezh"/>
+                            <constraint firstItem="BNe-UU-Tcv" firstAttribute="top" secondItem="9iX-IG-2HM" secondAttribute="bottom" constant="40" id="xyv-jo-Ezh"/>
                         </constraints>
                     </view>
                     <navigationItem key="navigationItem" id="IWc-Lt-n9q"/>
@@ -3741,15 +3741,15 @@ Partner</string>
         </scene>
     </scenes>
     <resources>
-        <image name="APP LOGO" width="199" height="33"/>
+        <image name="APP LOGO" width="176" height="176"/>
         <image name="ArrowBackwhiteButton" width="24" height="24"/>
         <image name="BackBlack" width="24" height="24"/>
-        <image name="BackGroundImage" width="240" height="426.66665649414062"/>
+        <image name="BackGroundImage" width="250" height="541.33331298828125"/>
         <image name="BackIcon" width="24" height="24"/>
         <image name="LogoSide" width="59.333332061767578" height="55.333332061767578"/>
         <image name="SearchGreen" width="31.5" height="31.5"/>
         <image name="Search_white" width="20" height="20"/>
-        <image name="backGroundLoginImage" width="120" height="270"/>
+        <image name="backGroundLoginImage" width="250" height="541.33331298828125"/>
         <image name="backWhite" width="24" height="24"/>
         <image name="chevron-down" width="10.333333015441895" height="6.3333334922790527"/>
         <image name="eye-closed" width="20" height="20"/>
@@ -3769,7 +3769,7 @@ Partner</string>
         <image name="ic_team" width="20" height="16"/>
         <image name="inventoryIcon" width="24" height="24"/>
         <image name="leafIcon" width="59.333332061767578" height="55.333332061767578"/>
-        <image name="logoImage" width="199" height="33"/>
+        <image name="logoImage" width="176" height="176"/>
         <image name="logoutIcon" width="15.333333015441895" height="13"/>
         <image name="mdi_cart" width="24" height="24"/>
         <image name="person.crop.circle" catalog="system" width="128" height="123"/>

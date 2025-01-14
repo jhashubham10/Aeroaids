@@ -26,6 +26,7 @@ class DashboardViewController: UIViewController, UITableViewDelegate, UITableVie
     @IBOutlet weak var durationLbl: UILabel!
     override func viewDidLoad() {
         super.viewDidLoad()
+        getProfileApi()
         cartCountlbl.setCorner(borderWidth: 0, borderColor: .none, cornerRadius: cartCountlbl.frame.width/2)
         tablevw.register(UINib(nibName: "TeamListTableViewCell", bundle: nil), forCellReuseIdentifier: "TeamListTableViewCell")
         
@@ -33,7 +34,6 @@ class DashboardViewController: UIViewController, UITableViewDelegate, UITableVie
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
         ProfileIcon.setCorner(borderWidth: 1, borderColor: UIColor.white.cgColor, cornerRadius: ProfileIcon.frame.height / 2)
-        getProfileApi()
         singleton().firstName = UserDefaults.standard.value(forKey: "_firstName_") as! String
         singleton().lastName = UserDefaults.standard.value(forKey: "_lastName_") as! String
         galaxyUserNameLbl.text = singleton().firstName + " " + singleton().lastName
@@ -360,6 +360,9 @@ extension DashboardViewController {
         requestDic = ["SalesEmployeeCode": singleton().SalesEmployeeCode,
           
         ]  as [String : Any]
+        
+        Debug.log("SalesEmployeeCode: \(requestDic)")
+        
         ServiceHelper.request(requestDic, method: .post, apiName: API_profile, hudType: .simple) {(result, error, code) in
              
              self.hideLoader()
@@ -377,6 +380,7 @@ extension DashboardViewController {
                  let employeedetail = resultsTempDict[0].validatedValue("employee_detail", expected: [:] as AnyObject)  as! [String : Any]
                  let firstName = employeedetail.validatedValue("firstName", expected: "" as AnyObject) as! String
                  print(firstName, attendanceTimeStamp)
+                 let expenseRate = employeedetail.validatedValue("ExpenseRate", expected: 0 as AnyObject) as! Int
                  let profileImage = resultsTempDict[0].validatedValue("profileImage", expected: "" as AnyObject) as! String
                  
                
@@ -386,6 +390,7 @@ extension DashboardViewController {
                  singleton().attendanceTimeStamp = attendanceTimeStamp
                  UserDefaults.standard.set(firstName, forKey: "_firstName_")
                  UserDefaults.standard.set(attendanceTimeStamp, forKey: "_attendanceTimeStamp_")
+                 UserDefaults.standard.set(expenseRate, forKey: "_expenseRate_")
                  self.checkInOutStatus()
              }
              else

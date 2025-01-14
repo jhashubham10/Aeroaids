@@ -27,6 +27,7 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
     
     var selectedImage: UIImage?
     var imageUrl : String = ""
+    var km : String = ""
     var amount : String = ""
     var location : String = ""
     var tolocation : String = ""
@@ -40,6 +41,7 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
     @IBOutlet weak var unitBtn: UIButton!
     @IBOutlet weak var saveBtn: UIButton!
     @IBOutlet weak var cancelBtn: UIButton!
+    @IBOutlet weak var kmTextField: UITextField!
     @IBOutlet weak var amountTextField: CustomTF!
     @IBOutlet weak var locationTextField: UITextField!
     @IBOutlet weak var tolocationTextField: UITextField!
@@ -51,9 +53,13 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
     override func viewDidLoad() {
         super.viewDidLoad()
         
+        kmTextField.delegate = self
+        kmTextField.addTarget(self, action: #selector(textFieldDidChange(_:)), for: .editingChanged)
+        
     }
     override func viewWillAppear(_ animated: Bool) {
         super.viewWillAppear(animated)
+        self.kmTextField.isHidden = false
         setUI()
         moduleSetUI()
         setEditUI()
@@ -61,6 +67,19 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
         
     
     }
+    
+    @objc func textFieldDidChange(_ textField: UITextField) {
+            // Perform calculation when input changes
+        let expenseRateInt = UserDefaults.standard.integer(forKey: "_expenseRate_")
+        if let inputText = textField.text, let inputValue = Int(inputText) {
+                // Example calculation: multiply input by 2
+                let result = inputValue * expenseRateInt
+                amountTextField.text = String(result)
+            } else {
+                amountTextField.text = "0" // Default value for invalid input
+            }
+        }
+    
     //MARK: --for edit expense
     func setEditUI() {
         if id == String(0) {
@@ -108,6 +127,7 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
         self.conventanceBtn.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: self.conventanceBtn.frame.height/4)
         self.unitBtn.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: self.unitBtn.frame.height/4)
         self.cancelBtn.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: cancelBtn.frame.height/4)
+        self.kmTextField.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: kmTextField.frame.height/4)
         self.amountTextField.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: amountTextField.frame.height/4)
         self.locationTextField.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: locationTextField.frame.height/4)
         self.remarkTextField.setCorner(borderWidth: 1, borderColor: UIColor.gray.cgColor, cornerRadius: remarkTextField.frame.height/4)
@@ -152,6 +172,11 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
     @IBAction func unitBtnActn(_ sender: UIButton) {
         dropDown.anchorView = unitBtn
         dropDown.selectionAction = { [unowned self] (index: Int, item: String) in
+            if item != "Km" {
+                kmTextField.isHidden = true
+            } else {
+                kmTextField.isHidden = false
+            }
             unitBtn.setTitle(item, for: .normal)
             expenseMode = item
         }
@@ -163,6 +188,11 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
         dropDown.show()
     }
     @IBAction func saveBtnActn(_ sender: UIButton) {
+        guard let km = kmTextField.text?.trimAll(), !km.isEmpty else {
+            AlertHelper.showAlert(message: "please enter km")
+            return
+        }
+        self.km = km
         if amoutnTxt == false {
             guard let amount = amountTextField.text?.trimAll() , !amount.isEmpty else{
                 AlertHelper.showAlert(message: "please enter proper Amount")
@@ -197,9 +227,9 @@ class AddConveyanceViewController: UIViewController ,UITextFieldDelegate{
             expenseMode = ""
         }
         if id == String(0) {
-            self.convenyanceApi(ImageData: selectedImage!, expense_amount: amount, remark: remark, typeExpense: typeExpense, expense_name: expense_name, from_date: selectedDateFilter, to_date: endDate, num_person: "", meal_status: "", mode: expenseMode, hotel_name: "", fromAddress: location, endAddress: tolocation, personName: "")
+            self.convenyanceApi(ImageData: selectedImage!, km: km, expense_amount: amount, remark: remark, typeExpense: typeExpense, expense_name: expense_name, from_date: selectedDateFilter, to_date: endDate, num_person: "", meal_status: "", mode: expenseMode, hotel_name: "", fromAddress: location, endAddress: tolocation, personName: "")
         } else {
-            self.expenseEditApi(ImageData:  selectedImage!, expense_amount: amount, remark: remark, typeExpense: typeExpense, expense_name: expense_name, from_date: selectedDateFilter, to_date: endDate, num_person: "", meal_status: "", mode: expenseMode, hotel_name: "", fromAddress: location, endAddress: tolocation, personName: "")
+            self.expenseEditApi(ImageData:  selectedImage!, km: km, expense_amount: amount, remark: remark, typeExpense: typeExpense, expense_name: expense_name, from_date: selectedDateFilter, to_date: endDate, num_person: "", meal_status: "", mode: expenseMode, hotel_name: "", fromAddress: location, endAddress: tolocation, personName: "")
         }
     }
     @IBAction func cancelActn(_ sender: UIButton) {
@@ -269,7 +299,7 @@ extension AddConveyanceViewController {
     func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
         dismiss(animated: false)
     }
-    func convenyanceApi(ImageData: UIImage, expense_amount: String, remark: String, typeExpense: String, expense_name: String, from_date: String, to_date: String, num_person: String, meal_status: String, mode: String,  hotel_name: String, fromAddress: String, endAddress: String, personName: String) {
+    func convenyanceApi(ImageData: UIImage, km: String, expense_amount: String, remark: String, typeExpense: String, expense_name: String, from_date: String, to_date: String, num_person: String, meal_status: String, mode: String,  hotel_name: String, fromAddress: String, endAddress: String, personName: String) {
         singleton().lat = UserDefaults.standard.value(forKey: "lat") as! String
         singleton().long = UserDefaults.standard.value(forKey: "lon") as! String
         singleton().Address = UserDefaults.standard.value(forKey: "fullAddress") as! String
@@ -291,6 +321,7 @@ extension AddConveyanceViewController {
         params["longitude2"] = String(longitude)
         params["address"] = fromAddress
         params["address2"] = endAddress
+        params["KM"] = km
         params["expense_amount"] = expense_amount
         params["remarks"] = remark
         params["type_of_expense"] = typeExpense
@@ -343,7 +374,7 @@ extension AddConveyanceViewController {
     }
     
     
-    func expenseEditApi(ImageData: UIImage, expense_amount: String, remark: String, typeExpense: String, expense_name: String, from_date: String, to_date: String, num_person: String, meal_status: String, mode: String,  hotel_name: String, fromAddress: String, endAddress: String, personName: String) {
+    func expenseEditApi(ImageData: UIImage, km: String, expense_amount: String, remark: String, typeExpense: String, expense_name: String, from_date: String, to_date: String, num_person: String, meal_status: String, mode: String,  hotel_name: String, fromAddress: String, endAddress: String, personName: String) {
         singleton().lat = UserDefaults.standard.value(forKey: "lat") as! String
         singleton().long = UserDefaults.standard.value(forKey: "lon") as! String
         singleton().Address = UserDefaults.standard.value(forKey: "fullAddress") as! String
@@ -366,6 +397,7 @@ extension AddConveyanceViewController {
         params["longitude2"] = String(longitude)
         params["address"] = fromAddress
         params["address2"] = endAddress
+        params["KM"] = km
         params["expense_amount"] = expense_amount
         params["remarks"] = remark
         params["type_of_expense"] = typeExpense

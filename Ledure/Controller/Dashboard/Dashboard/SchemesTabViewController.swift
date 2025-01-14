@@ -1455,6 +1455,7 @@ extension SchemesTabViewController {
                 let employeedetail = resultsTempDict[0].validatedValue("employee_detail", expected: [:] as AnyObject)  as! [String : Any]
                 let firstName = employeedetail.validatedValue("firstName", expected: "" as AnyObject) as! String
                 print(firstName, attendanceTimeStamp)
+                let expenseRate = employeedetail.validatedValue("ExpenseRate", expected: 0 as AnyObject) as! Int
                 let profileImage = resultsTempDict[0].validatedValue("profileImage", expected: "" as AnyObject) as! String
                 
                 
@@ -1468,6 +1469,7 @@ extension SchemesTabViewController {
                 singleton().attendanceTimeStamp = attendanceTimeStamp
                 UserDefaults.standard.set(firstName, forKey: "_firstName_")
                 UserDefaults.standard.set(attendanceTimeStamp, forKey: "_attendanceTimeStamp_")
+                UserDefaults.standard.set(expenseRate, forKey: "_expenseRate_")
                 DispatchQueue.main.asyncAfter(deadline: .now() + 1) {
                     self.checkInOutStatus()
                 }
